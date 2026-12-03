@@ -13,7 +13,7 @@ export default function Shell() {
       <nav aria-label="业务模块">
         {routes.map((path, index) => <NavLink key={path} to={path} end>{meta.modules[index]}</NavLink>)}
       </nav>
-      <label className="switch-role">演示身份<select value={role} onChange={event => setError(workspace.role(event.target.value as Role))}>
+      <label className="switch-role">演示身份<select value={role} onChange={event => { void workspace.role(event.target.value as Role).then(setError) }}>
         {roles.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
       </select></label>
     </header>

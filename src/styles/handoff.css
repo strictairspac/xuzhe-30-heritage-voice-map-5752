@@ -1,0 +1,66 @@
+/* 择稿单 / 许可撤销 / 凭证导出闸门 */
+.handoff-grid { grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); }
+.notice-banner { border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--panel-strong); padding: 13px 16px; margin: 0 0 20px; font-size: 14px; }
+.notice-banner p { margin: 4px 0 0; font-size: 13px; }
+.notice-banner.banner-blocked { border-left-color: var(--warn); }
+.notice-banner.banner-warn { border-left-color: var(--accent); }
+.page-note { margin: 12px 0 0; font-size: 13px; }
+.revoked-flag { color: var(--warn); }
+tr.row-revoked { background: color-mix(in oklch, var(--warn) 9%, var(--panel)); }
+.row-actions { white-space: nowrap; }
+.row-actions .small-button + .small-button { margin-left: 6px; }
+.revoke-button { color: var(--warn) !important; border-color: color-mix(in oklch, var(--warn) 55%, var(--line)) !important; }
+
+.selection-sheet .sheet-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.selection-sheet .sheet-title h2 { margin-bottom: 0; }
+.sheet-rule { margin: 10px 0 16px; font-size: 13px; max-width: 72ch; }
+.sheet-summary { margin: 14px 0 0; font: 600 12px var(--code); color: var(--muted); }
+.place-list { display: grid; gap: 14px; }
+.place-card { border: 1px solid var(--line); background: var(--bg); padding: 14px 16px; display: grid; gap: 10px; }
+.place-card.place-original { border-left: 4px solid var(--good); }
+.place-card.place-confirmed { border-left: 4px solid var(--good); }
+.place-card.place-needs-confirm { border-left: 4px solid var(--warn); }
+.place-card.place-pending { border-left: 4px solid var(--warn); border-style: dashed; }
+.place-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.place-head h3 { font-size: 17px; margin-bottom: 3px; }
+.place-reference { margin: 0; font-size: 12.5px; }
+.place-reference code, .pick-value code { font-family: var(--code); font-size: 12px; background: var(--panel-strong); padding: 1px 5px; border-radius: 2px; }
+.place-params { color: var(--muted); }
+.place-pick, .cert-draft-row, .cert-effective-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; align-items: start; }
+.pick-label { font-size: 12px; font-weight: 600; color: var(--muted); padding-top: 3px; }
+.pick-value { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; min-width: 0; }
+.pick-value strong { font-size: 14px; }
+.pick-value small { color: var(--muted); font-size: 12px; }
+.pick-empty { color: var(--warn); }
+.recalc-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.recalc-hint { font-size: 12px; color: var(--muted); }
+.recalc-message { margin: 0; font-size: 12.5px; color: var(--accent); }
+.trace-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--panel); }
+.trace-row { display: grid; grid-template-columns: minmax(120px, 1fr) 64px auto auto; gap: 10px; align-items: center; padding: 8px 11px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.trace-row:last-child { border-bottom: 0; }
+.trace-row.is-eligible { background: color-mix(in oklch, var(--good) 8%, var(--panel)); }
+.trace-name { display: grid; gap: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trace-name small { font-family: var(--code); color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.trace-row output { font-family: var(--code); font-weight: 600; text-align: right; }
+.distance-ok { color: var(--good); }
+.distance-over { color: var(--warn); }
+.trace-verdict { font-size: 11.5px; white-space: nowrap; }
+.verdict-ok { color: var(--good); font-weight: 600; }
+.verdict-no { color: var(--muted); }
+.confirm-row { display: grid; gap: 8px; justify-items: start; border-top: 1px dashed var(--line); padding-top: 10px; }
+.confirm-reason, .pending-reason { margin: 0; font-size: 13px; color: var(--fg); }
+.pending-reason { color: var(--warn); }
+.confirmed-line { margin: 0; font-size: 13px; color: var(--good); }
+.role-hint { font-size: 12px; color: var(--muted); }
+.cert-place { background: var(--panel); }
+.cert-draft-row { opacity: .92; }
+.cert-signed .signed-note { margin-top: 12px; }
+@media (max-width: 980px) {
+  .handoff-grid { grid-template-columns: minmax(0, 1fr); }
+  .trace-row { grid-template-columns: minmax(0, 1fr) 56px; }
+  .trace-perm, .trace-verdict { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .place-pick, .cert-draft-row, .cert-effective-row { grid-template-columns: 1fr; gap: 4px; }
+  .trace-row { grid-template-columns: minmax(0, 1fr) 52px; }
+}

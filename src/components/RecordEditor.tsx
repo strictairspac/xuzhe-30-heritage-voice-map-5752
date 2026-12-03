@@ -4,7 +4,7 @@ import type { Item } from '../core/types'
 import { Button } from '../library'
 import FieldInput from './FieldInput'
 
-type Props = { source: Item; onSave: (item: Item) => string; onRemove: (id: string) => string; onClose: () => void }
+type Props = { source: Item; onSave: (item: Item) => string | Promise<string>; onRemove: (id: string) => string | Promise<string>; onClose: () => void }
 export default function RecordEditor({ source, onSave, onRemove, onClose }: Props) {
   const [item, setItem] = useState(() => ({ ...source, values: { ...source.values } }))
   const [confirm, setConfirm] = useState(false)
@@ -22,7 +22,7 @@ export default function RecordEditor({ source, onSave, onRemove, onClose }: Prop
   return <div className="edit-layer" onKeyDown={event => { if (event.key === 'Escape') onClose() }}>
     <section className="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="editor-heading" ref={dialog}>
       <div className="editor-title"><h2 id="editor-heading">{source.id ? '编辑记录' : '新增记录'}</h2><Button onClick={onClose}>关闭</Button></div>
-      <form className="form-grid" noValidate onSubmit={event => { event.preventDefault(); finish(onSave(item)) }}>
+      <form className="form-grid" noValidate onSubmit={async event => { event.preventDefault(); finish(await onSave(item)) }}>
         <label className="field"><span>记录名称</span><input value={item.name} onChange={event => setItem({ ...item, name: event.target.value })} /></label>
         <label className="field"><span>记录分组</span><input value={item.group} onChange={event => setItem({ ...item, group: event.target.value })} /></label>
         <div className="form-grid compact">{fields.map(field => <FieldInput key={field.key} field={field} value={item.values[field.key] ?? ''}
@@ -30,7 +30,7 @@ export default function RecordEditor({ source, onSave, onRemove, onClose }: Prop
         <label className="field"><span>备注</span><textarea rows={2} value={item.note} onChange={event => setItem({ ...item, note: event.target.value })} /></label>
         {error && <p role="alert" className="feedback">{error}</p>}
         <div className="actions action-row"><Button primary type="submit">保存记录</Button>
-          {source.id && <Button onClick={() => confirm ? finish(onRemove(item.id)) : setConfirm(true)}>{confirm ? '确认删除' : '删除记录'}</Button>}
+          {source.id && <Button onClick={async () => { if (confirm) finish(await onRemove(item.id)); else setConfirm(true) }}>{confirm ? '确认删除' : '删除记录'}</Button>}
         </div>
       </form>
     </section>

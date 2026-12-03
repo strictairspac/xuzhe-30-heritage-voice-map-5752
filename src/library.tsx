@@ -4,13 +4,14 @@ import ButtonControl from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
 
 const classes = (primary: boolean, existing?: string) => ['app-button', primary ? 'primary' : 'secondary', existing ?? ''].join(' ')
-type ButtonProps = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'aria-label' | 'className'> & {
+type ButtonProps = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick' | 'disabled' | 'aria-label' | 'className' | 'title'> & {
   primary?: boolean
   children: ReactNode
+  testId?: string
 }
 
-export function Button({ primary = false, className, children, ...props }: ButtonProps) {
-  return <ButtonControl {...props} variant={primary ? "contained" : "outlined"} className={classes(primary, className)}>{children}</ButtonControl>
+export function Button({ primary = false, className, children, testId, ...props }: ButtonProps) {
+  return <ButtonControl {...props} data-testid={testId} variant={primary ? "contained" : "outlined"} className={classes(primary, className)}>{children}</ButtonControl>
 }
 
 export function StatusPill({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {

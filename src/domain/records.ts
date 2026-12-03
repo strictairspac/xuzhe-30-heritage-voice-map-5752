@@ -4,7 +4,7 @@ export const fields: Field[] = [
   { key: 'phonetics', label: '转写音节', type: 'text' },
   { key: 'alias', label: '口述别称', type: 'text' },
   { key: 'source', label: '用音角色', type: 'select', options: ['参考底稿', '口述样本'] },
-  { key: 'permission', label: '引用许可', type: 'select', options: ['导览可用', '仅内部复听'] },
+  { key: 'permission', label: '引用许可', type: 'select', options: ['导览可用', '仅内部复听', '已撤销'] },
 ]
 
 export const seedRecords: Item[] = [
